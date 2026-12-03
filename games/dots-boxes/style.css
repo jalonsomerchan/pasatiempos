@@ -11,3 +11,9 @@
 .game-screen .tools{margin-top:auto}
 @media(max-height:700px){.game-screen{padding-top:10px;padding-bottom:12px}.game-screen .game-header h1{font-size:24px;margin:6px 0}.game-screen .game-header .back{margin-bottom:0}.game-screen .scoreboard{margin:7px 0}.game-screen .score{padding:8px 12px}.game-screen .status{margin:5px 0}.game-screen .board{margin:8px auto;width:min(100%,560px,max(150px,calc(var(--game-viewport) - 225px)))}.game-screen .tutorial{padding:8px;margin:4px 0}}
 .game-screen .board{flex:none;aspect-ratio:1}
+
+.hint-button{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border:1px solid #9bb89c;border-radius:50%;background:#e5f1dd;color:#355b3d;font-size:19px;font-weight:800}.hint-button:disabled{opacity:.35}.hint-choice{fill:#e2a23399!important;stroke:#9b5b00!important;stroke-width:3}.hint-edge{stroke:#d99422!important;stroke-width:11!important;stroke-linecap:round}
+
+.guided-tutorial{padding:10px 12px}.guided-tutorial p{margin:4px 0}.guided-tutorial .primary{padding:7px 12px}.guided-choice{fill:#e2a23399!important;stroke:#9b5b00!important;stroke-width:3}.guided-edge{stroke:#d99422!important;stroke-width:11!important;stroke-linecap:round}
+
+.edge.visible.new-visual{animation:draw-edge .28s ease-out both}@keyframes draw-edge{from{stroke-dasharray:400;stroke-dashoffset:400;opacity:.5}to{stroke-dasharray:400;stroke-dashoffset:0;opacity:1}}@media(prefers-reduced-motion:reduce){.edge.visible.new-visual{animation:none}}

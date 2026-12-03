@@ -1,0 +1,62 @@
+.plumber-art{color:#2c8b9c;background:#d6edeb}.difficulty{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}.difficulty button,.actions button{border:1px solid #d2e2dc;background:white;border-radius:9px;padding:12px;color:#294535;font-weight:700}.difficulty button[aria-pressed=true]{background:#294535;color:white}.pipe-board{display:grid;grid-template-columns:repeat(var(--size),1fr);gap:3px;background:#bdd5cd;padding:6px;border-radius:14px}.pipe{position:relative;aspect-ratio:1;border:0;border-radius:6px;background:#edf4eb;padding:0;min-width:0}.pipe svg{display:block;width:100%;height:100%}.pipe .shell{stroke:#718d84;stroke-width:20;stroke-linecap:butt}.pipe .inside{stroke:#d5e4df;stroke-width:12;stroke-linecap:butt}.pipe .water{stroke:#45b9d0;stroke-width:10;stroke-dasharray:8 6;animation:flow .65s linear infinite}.pipe.source:after,.pipe.exit:after{position:absolute;z-index:1;font-size:clamp(10px,3vw,17px);font-weight:900;color:#176d7d;top:3%;line-height:1}.pipe.source:after{content:'➜';left:3%}.pipe.exit:after{content:'★';right:3%}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.actions button:disabled{opacity:.45}.status{text-align:center;color:#718579;margin:10px 0;min-height:2.5em}.guide-target{position:relative;z-index:3}.puzzle-guide{max-height:45vh;overflow:auto}.game-meta{text-align:center;color:#718579;font-size:13px}.success{color:#237c69;font-weight:800}@keyframes flow{to{stroke-dashoffset:-14}}@media(prefers-reduced-motion:reduce){.pipe .water{animation:none;stroke-dasharray:none}}
+
+.pipe path{fill:none;stroke-linejoin:round}.pipe.source:after,.pipe.exit:after{content:none}.pipe.source{background:#d8f2ef;box-shadow:inset 0 0 0 3px #259aac}.pipe.exit{background:#fff0cb;box-shadow:inset 0 0 0 3px #c58c24}.board-container{position:relative;margin-top:35px;margin-bottom:36px}.endpoint{position:absolute;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:900;letter-spacing:.06em;line-height:1;color:#187a8c}.endpoint-start{top:-25px;left:2px}.endpoint-end{bottom:-25px;right:2px;color:#996512}.endpoint b{font-size:19px;line-height:1}.pipe:focus-visible{z-index:2}
+
+/* Las bocas quedan alineadas con los laterales de la primera y última pieza. */
+.play .board-container{width:min(calc(100% - 90px),480px,max(160px,calc(var(--game-viewport) - 260px)));margin:20px auto}
+.endpoint{z-index:4;gap:0;transform:translateY(-50%);height:30px;letter-spacing:0}
+.endpoint-start{left:-43px}.endpoint-end{right:-43px;transform:translateY(50%)}
+.endpoint b{display:grid;place-items:center;width:30px;height:19px;border:3px solid #527f80;background:#77d5e2;color:#195e70;font-size:18px;line-height:1}
+.endpoint-start b{border-radius:8px 0 0 8px}.endpoint-end b{border-color:#9e7a37;border-radius:0 8px 8px 0;background:#f7d384;color:#785514}
+.endpoint span{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#d9f2f1;font-size:16px;box-shadow:0 0 0 2px #259aac}
+.endpoint-end span{background:#fff0cb;box-shadow:0 0 0 2px #c58c24}
+.endpoint small{position:absolute;top:31px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;white-space:nowrap;color:#176d7d}
+.endpoint-end small{color:#835b15}
+/* Conexiones exteriores: bocas, bridas y etiquetas integradas. */
+.play .board-container{width:min(calc(100% - 112px),480px,max(160px,calc(var(--game-viewport) - 260px)))}
+.endpoint{height:40px;filter:drop-shadow(0 3px 2px #29453524)}
+.endpoint-start{left:-53px}.endpoint-end{right:-53px}
+.endpoint b{position:relative;width:37px;height:24px;border:3px solid #558d8f;background:linear-gradient(180deg,#bcecf0 0%,#73cdd8 45%,#4cb2c1 48%,#83dce2 100%);color:#247c88;font-size:17px;text-shadow:0 1px #d9ffff;box-shadow:inset 0 1px #eaffff,0 2px 0 #3d7778}
+.endpoint-start b{border-radius:10px 2px 2px 10px;border-right-width:5px}.endpoint-end b{border-radius:2px 10px 10px 2px;border-left-width:5px;border-color:#a78343;background:linear-gradient(180deg,#ffedbe 0%,#f2ca75 45%,#ddb05a 48%,#f7d994 100%);color:#87611d;text-shadow:0 1px #fff1c8;box-shadow:inset 0 1px #fff9e2,0 2px 0 #8c6c37}
+.endpoint span{width:32px;height:32px;flex:none;background:linear-gradient(145deg,#f4ffff,#c5eeec);box-shadow:0 0 0 3px #5a9999,inset 0 1px 3px #fff;font-size:17px}
+.endpoint-end span{background:linear-gradient(145deg,#fffcf0,#f9dfaa);box-shadow:0 0 0 3px #bd974f,inset 0 1px 3px #fff}
+.endpoint small{top:38px;padding:3px 6px;border-radius:5px;background:#e3f4f1;color:#27777c;font-size:9px;letter-spacing:.04em;box-shadow:0 1px 3px #29453518}
+.endpoint-end small{background:#fff1d5;color:#89641e}
+@media(max-width:360px){.play .board-container{width:calc(100% - 100px)}.endpoint-start{left:-48px}.endpoint-end{right:-48px}.endpoint b{width:32px}}
+/* Plumber: un tablero de taller con piezas legibles y terminales señalizados. */
+body{background:#f3f5ef;color:#264840}
+.play{width:min(100% - 28px,580px);padding-top:20px}
+.play-top .back{color:#69877e;font-size:13px}
+.play-heading .eyebrow{display:inline-block;color:#458d8b;background:#e0f0eb;padding:6px 10px;border-radius:99px;letter-spacing:.12em}
+.play-heading h1{font-size:clamp(30px,6vw,38px);margin:9px 0 5px;color:#25483e}
+.play-heading h1 span{color:#54aaa5}
+.play-heading p{color:#78918a}
+.play .board-container{margin:25px auto 30px}
+.pipe-board{gap:3px;padding:6px;border:1px solid #91b4a8;border-radius:17px;background:#a7c5b8;box-shadow:0 8px 0 #85a99a,0 16px 28px #335b4b20,inset 0 1px #d3e5d9}
+.pipe{border-radius:7px;background:linear-gradient(145deg,#f8fbf5,#e7f0e9);box-shadow:inset 0 1px #fff,0 1px 2px #466b5b26;transition:background .15s,box-shadow .15s}
+.pipe:not(:disabled):hover{background:#fff;box-shadow:inset 0 0 0 2px #a6cdc0,0 1px 3px #466b5b30}
+.pipe.source{background:linear-gradient(145deg,#e5f8f4,#c9eae4);box-shadow:inset 0 0 0 2px #68b4ad}
+.pipe.exit{background:linear-gradient(145deg,#fff8e8,#f5e8c8);box-shadow:inset 0 0 0 2px #d5b76d}
+.pipe .shell{stroke:#567f76;stroke-width:23;stroke-linejoin:round}
+.pipe .inside{stroke:#d2e1d8;stroke-width:15;stroke-linejoin:round}
+.pipe .water{stroke:#39b9c8;stroke-width:11;stroke-linecap:round;stroke-dasharray:11 7}
+.endpoint{filter:drop-shadow(0 3px 3px #315d4c30)}
+.endpoint span{z-index:1;border:2px solid #fff;box-shadow:0 0 0 2px #65aaa4,0 2px 4px #315d4c33;color:#319da5}
+.endpoint-end span{box-shadow:0 0 0 2px #c9a857,0 2px 4px #735f3433;color:#b18535}
+.endpoint span svg{width:20px;height:20px;display:block}
+.endpoint b{font-size:15px}
+.endpoint small{top:36px;font-size:9px;letter-spacing:.07em;box-shadow:none}
+.status{font-size:13px;font-weight:650;color:#718b81;margin:4px 0 10px}
+.actions{gap:9px}.actions button{min-height:44px;padding:10px 18px;border-color:#d5e4da;border-radius:10px;color:#416e5c;background:#fff;box-shadow:0 2px 5px #3554440b}
+.actions button:hover{background:#edf6ee}
+.win-dialog{border:0;border-radius:22px;padding:30px;box-shadow:0 25px 80px #102d2750}
+.win-dialog .win-icon{background:#d9f1e8;color:#299982}.win-dialog .primary{background:#286d5c;border-radius:11px;min-height:48px}
+@media(prefers-reduced-motion:reduce){.pipe{transition:none}}
+
+.endpoint-end{transform:translateY(-50%)}
+
+.multiple-exits .endpoint-end small{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+
+.pipe.hint-target{outline:4px solid #e8a12c;outline-offset:-4px;z-index:2}
+
+.pipe-rotated svg{animation:pipe-turn .22s ease-out}@keyframes pipe-turn{from{transform:rotate(-90deg)}to{transform:rotate(0)}}@media(prefers-reduced-motion:reduce){.pipe-rotated svg{animation:none}}

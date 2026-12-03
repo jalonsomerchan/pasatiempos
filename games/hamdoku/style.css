@@ -71,3 +71,7 @@
 .high-contrast .board-mark.ghost-mark{opacity:.48}
 /* Las regiones conservan su geometría al añadir marcas o hámsteres. */
 .region-board{aspect-ratio:1;grid-template-columns:repeat(var(--size),minmax(0,1fr));grid-template-rows:repeat(var(--size),minmax(0,1fr));flex:none}.region-cell{min-width:0;min-height:0;overflow:hidden}
+
+.practice-target{outline:4px solid #e8a12c!important;outline-offset:-4px;position:relative;z-index:2}.hamdoku-guide{position:fixed;z-index:90;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,calc(100vw - 24px));padding:14px 18px;border:1px solid #dce5d9;border-radius:12px;background:#fff;box-shadow:0 8px 30px #14281e55;color:#294535}.hamdoku-guide small{font-weight:800;color:#829a83}.hamdoku-guide h2{font-size:19px;margin:6px 0}.hamdoku-guide p{font-size:14px;line-height:1.4;margin:4px 0}.hamdoku-guide button{border:0;border-radius:7px;background:#294535;color:white;padding:8px 12px}.hamdoku-guide .guide-close{float:right;background:none;color:#607c68;font-size:23px;padding:0}
+
+.board-hamster{animation:none}.board-hamster.new-hamster{animation:pop .2s ease}@media(prefers-reduced-motion:reduce){.board-hamster.new-hamster{animation:none}}

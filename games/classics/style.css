@@ -32,3 +32,9 @@
 .new-game-arrival{animation:new-game-arrival .3s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center}@keyframes new-game-arrival{from{opacity:.45;scale:.72}to{opacity:1;scale:1}}@media(prefers-reduced-motion:reduce){.new-game-arrival{animation:none}}
 
 .new-game-reversed .score-mine .score-key{background:#c47862}.new-game-reversed .score-rival .score-key{background:#527e5b}
+
+.hint-button{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border:1px solid #9bb89c;border-radius:50%;background:#e5f1dd;color:#355b3d;font-size:19px;font-weight:800}.hint-button:disabled{opacity:.35}.suggested-move{outline:3px solid #e8a12c!important;outline-offset:-3px;position:relative;z-index:3}.suggested-move:focus-visible{outline-color:#a55805!important}svg .suggested-move{outline:none!important;filter:drop-shadow(0 0 4px #e8a12c);stroke:#e8a12c;stroke-width:3px}
+
+.game-screen .guide-target{outline:4px solid #e8a12c!important;outline-offset:-3px;position:relative;z-index:4}.game-screen svg .guide-target{outline:none!important;filter:drop-shadow(0 0 4px #e8a12c);stroke:#e8a12c;stroke-width:3px}
+
+.move-animated{animation:move-feedback .28s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center}@keyframes move-feedback{from{opacity:.55;scale:.78}to{opacity:1;scale:1}}@media(prefers-reduced-motion:reduce){.move-animated{animation:none}}

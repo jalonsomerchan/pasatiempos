@@ -15,7 +15,7 @@
   let states = {}, extraUnlocks = [];
   try { states = JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) {}
   try { const value = JSON.parse(localStorage.getItem(UNLOCK_KEY) || '[]'); if (Array.isArray(value)) extraUnlocks = value.filter(Number.isInteger); } catch (_) {}
-  let level = 0, board = [], marks = [], hintsLeft = 3, levelPage = 0, lockedTaps = {};
+  let level = 0, board = [], marks = [], hintsLeft = 3, levelPage = 0, lockedTaps = {}, tutorial = null, lastPlaced = -1;
   const pageSize = 30;
   function persistState() {
     states[level] = {board, marks, hintsLeft};
@@ -40,12 +40,13 @@
   const ham = n => `<span class="ham ham-${n}" aria-hidden="true"><span class="face"></span><span class="eyes"></span><span class="cheeks"></span><span class="nose"></span></span>`;
   const back = target => `<button class="back" data-go="${target}">← Volver</button>`;
   function show(view) {
+    if (view !== 'game') tutorial = null;
     if (view === 'settings' && currentView !== 'settings') settingsReturn = currentView;
     currentView = view;
     modal.classList.add('hidden');
     document.body.classList.toggle('playing', view === 'game');
     document.body.classList.toggle('choosing', view === 'levels');
-    if (view === 'home') screen.innerHTML = `<section class="game-home"><div class="game-home-inner"><div class="game-home-art hamster-art" aria-hidden="true"><div class="game-home-hamster">${ham(1)}</div></div><span class="game-home-eyebrow">UN JUEGO DE LÓGICA</span><h1>Hamdoku<span>.</span></h1><p class="game-home-description">Un hámster por fila, columna y región. Un pequeño reto para desconectar.</p><div class="game-home-actions"><button class="game-home-primary" data-go="levels"><span class="game-home-icon">✿</span><span><strong>Elegir nivel</strong><small>Continúa tu aventura</small></span><span class="game-home-chevron" aria-hidden="true">›</span></button><button data-go="settings"><span class="game-home-icon">⚙</span><span><strong>Ajustes</strong><small>Personaliza tu experiencia</small></span><span class="game-home-chevron" aria-hidden="true">›</span></button></div><div class="game-home-links"><button data-suite-tutorial>Aprender a jugar</button><button data-go="how">¿Cómo se juega?</button><button data-go="about">Sobre Hamdoku</button></div></div></section>`;
+    if (view === 'home') screen.innerHTML = `<section class="game-home"><div class="game-home-inner"><div class="game-home-art hamster-art" aria-hidden="true"><div class="game-home-hamster">${ham(1)}</div></div><span class="game-home-eyebrow">UN JUEGO DE LÓGICA</span><h1>Hamdoku<span>.</span></h1><p class="game-home-description">Un hámster por fila, columna y región. Un pequeño reto para desconectar.</p><div class="game-home-actions"><button class="game-home-primary" data-go="levels"><span class="game-home-icon">✿</span><span><strong>Elegir nivel</strong><small>Continúa tu aventura</small></span><span class="game-home-chevron" aria-hidden="true">›</span></button><button data-go="settings"><span class="game-home-icon">⚙</span><span><strong>Ajustes</strong><small>Personaliza tu experiencia</small></span><span class="game-home-chevron" aria-hidden="true">›</span></button></div><div class="game-home-links"><button data-action="tutorial">Aprender a jugar</button><button data-go="how">¿Cómo se juega?</button><button data-go="about">Sobre Hamdoku</button></div></div></section>`;
     if (view === 'levels') {
       let unlocked = 0; while (unlocked < puzzles.length - 1 && completed.includes(unlocked)) unlocked++;
       const startIndex = levelPage * pageSize, page = puzzles.slice(startIndex, startIndex + pageSize);
@@ -69,7 +70,12 @@
   function renderGame(focusIndex = -1) {
     const {n, regions, initial} = puzzles[level], count = board.filter(Boolean).length;
     const hasConflict = board.some((_, i) => conflicts(i));
-    screen.innerHTML = `<section class="game"><div class="game-top">${back('levels')}<button class="game-settings" data-go="settings" aria-label="Ajustes">⚙ Ajustes</button></div><div class="game-title"><div class="section-kicker">UN RETO A LA VEZ</div><h1>Nivel ${String(level + 1).padStart(2,'0')}</h1><p>Un hámster por fila, columna y color</p></div><div class="game-toolbar"><span>${count} DE ${n} HÁMSTERES</span><div class="game-controls"><button data-action="hint" ${hintsLeft === 0 ? 'disabled' : ''}>✦ Pista (${hintsLeft})</button><button data-action="reset">Reiniciar ↺</button></div></div><div class="board region-board" role="grid" aria-label="Tablero de Hamdoku" style="--size:${n}">${board.map((placed,i) => `<button class="region-cell region-${regions[i]} ${conflicts(i) ? 'conflict' : ''} ${initial.includes(i) ? 'given' : ''}" role="gridcell" data-cell="${i}" aria-label="Fila ${Math.floor(i/n)+1}, columna ${i%n+1}, región ${regions[i] + 1}: ${placed ? 'hámster colocado' : marks[i] ? 'marcada con equis' : invalidHelp && threatened(i) ? 'vacía, colocación en conflicto' : 'vacía'}${initial.includes(i) ? ', fijo' : ''}" aria-pressed="${placed}">${placed ? '<span class="board-hamster" aria-hidden="true">🐹</span>' : marks[i] ? '<span class="board-mark" aria-hidden="true">×</span>' : invalidHelp && threatened(i) ? '<span class="board-mark ghost-mark" aria-hidden="true">×</span>' : ''}</button>`).join('')}</div><p class="hint">Toca para cambiar: 🐹 · × · vacío</p><p class="message" aria-live="polite">${hasConflict ? '¡Uy! Los hámsteres marcados no pueden estar ahí juntos.' : 'Recuerda: no pueden tocarse, ni siquiera en diagonal.'}</p></section>`;
+    screen.innerHTML = `<section class="game"><div class="game-top">${back('levels')}${tutorial?'<button class="game-settings" data-go="home">Salir del tutorial</button>':'<button class="game-settings" data-go="settings" aria-label="Ajustes">⚙ Ajustes</button>'}</div><div class="game-title"><div class="section-kicker">UN RETO A LA VEZ</div><h1>${tutorial?'Tutorial':`Nivel ${String(level + 1).padStart(2,'0')}`}</h1><p>Un hámster por fila, columna y color</p></div><div class="game-toolbar"><span>${count} DE ${n} HÁMSTERES</span><div class="game-controls"><button data-action="hint" ${tutorial || hintsLeft === 0 ? 'disabled' : ''}>✦ Pista (${hintsLeft})</button><button data-action="reset" ${tutorial?'disabled':''}>Reiniciar ↺</button></div></div><div class="board region-board" role="grid" aria-label="Tablero de Hamdoku" style="--size:${n}">${board.map((placed,i) => `<button class="region-cell region-${regions[i]} ${conflicts(i) ? 'conflict' : ''} ${initial.includes(i) ? 'given' : ''} ${tutorial&&tutorial.step>=1&&tutorial.step<=3&&tutorial.target===i?'practice-target':''}" role="gridcell" data-cell="${i}" aria-label="Fila ${Math.floor(i/n)+1}, columna ${i%n+1}, región ${regions[i] + 1}: ${placed ? 'hámster colocado' : marks[i] ? 'marcada con equis' : invalidHelp && threatened(i) ? 'vacía, colocación en conflicto' : 'vacía'}${initial.includes(i) ? ', fijo' : ''}" aria-pressed="${placed}">${placed ? `<span class="board-hamster ${lastPlaced===i?'new-hamster':''}" aria-hidden="true">🐹</span>` : marks[i] ? '<span class="board-mark" aria-hidden="true">×</span>' : invalidHelp && threatened(i) ? '<span class="board-mark ghost-mark" aria-hidden="true">×</span>' : ''}</button>`).join('')}</div><p class="hint">Toca para cambiar: 🐹 · × · vacío</p><p class="message" aria-live="polite">${hasConflict ? '¡Uy! Los hámsteres marcados no pueden estar ahí juntos.' : 'Recuerda: no pueden tocarse, ni siquiera en diagonal.'}</p></section>`;
+    lastPlaced=-1;
+    if (tutorial) {
+      const steps=[['El objetivo','Coloca exactamente un hámster en cada fila, columna y región. No pueden tocarse, ni en diagonal.'],['Coloca un hámster','Toca la casilla señalada para colocar un hámster.'],['Marca una casilla','Toca la misma casilla otra vez para marcarla con una equis.'],['Borra la marca','Toca la casilla por tercera vez para dejarla vacía.'],['Pistas y victoria','Los hámsteres fijos no se pueden mover. Usa las pistas o activa la ayuda en Ajustes. Completa todas las filas, columnas y regiones sin conflictos.']];
+      const [title,text]=steps[tutorial.step],aside=document.createElement('aside');aside.className='hamdoku-guide';aside.setAttribute('role','dialog');aside.setAttribute('aria-label','Tutorial de Hamdoku');aside.innerHTML=`<button class="guide-close" data-action="tutorial-close" aria-label="Cerrar tutorial">×</button><small>APRENDE A JUGAR · ${tutorial.step+1} / ${steps.length}</small><h2>${title}</h2><p>${text}</p>${tutorial.step===0||tutorial.step===4?`<button data-action="tutorial-next">${tutorial.step===4?'Terminar':'Siguiente'}</button>`:''}`;screen.append(aside);
+    }
     if (focusIndex >= 0) screen.querySelector(`[data-cell="${focusIndex}"]`).focus({preventScroll:true});
   }
   function start(i) {
@@ -110,12 +116,18 @@
       }
       return start(i);
     }
+    if (button.dataset.action === 'tutorial') {
+      level=0;const puzzle=puzzles[level];board=Array(puzzle.n**2).fill(false);marks=Array(board.length).fill(false);puzzle.initial.forEach(i=>board[i]=true);hintsLeft=3;tutorial={step:0,target:solve(puzzle).map((col,row)=>row*puzzle.n+col).find(i=>!board[i])};show('game');return;
+    }
+    if (button.dataset.action === 'tutorial-close') return show('home');
+    if (button.dataset.action === 'tutorial-next') {if(tutorial.step===4)return show('home');tutorial.step++;renderGame();return;}
     if (button.dataset.cell !== undefined) {
       const i = Number(button.dataset.cell);
+      if(tutorial){if(tutorial.step<1||tutorial.step>3||i!==tutorial.target)return;if(board[i]){board[i]=false;marks[i]=true}else if(marks[i])marks[i]=false;else {board[i]=true;lastPlaced=i}tutorial.step++;renderGame(i);return;}
       if (puzzles[level].initial.includes(i)) return;
       if (board[i]) { board[i] = false; marks[i] = true; }
       else if (marks[i]) marks[i] = false;
-      else board[i] = true;
+      else { board[i] = true; lastPlaced=i; }
       persistState(); renderGame(i);
       if (board.filter(Boolean).length === puzzles[level].n && board.every((_, j) => !conflicts(j))) win();
       return;
@@ -126,7 +138,7 @@
       const correct = new Set(solution.map((col, row) => row * puzzle.n + col));
       const wrong = board.findIndex((placed, i) => placed && !correct.has(i));
       if (wrong !== -1) board[wrong] = false;
-      else { const missing = [...correct].find(i => !board[i]); if (missing === undefined) return; board[missing] = true; marks[missing] = false; }
+      else { const missing = [...correct].find(i => !board[i]); if (missing === undefined) return; board[missing] = true; marks[missing] = false; lastPlaced=missing; }
       hintsLeft--; persistState(); renderGame();
       if (board.filter(Boolean).length === puzzle.n && board.every((_, j) => !conflicts(j))) win();
     }

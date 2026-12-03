@@ -18,3 +18,9 @@
    dejaba las pistas fraccionarias sujetas al contenido de cada fila. */
 .board.line{height:min(calc(100vw - 36px),614px)}
 .board.line.wide{height:760px}
+
+.hint-button{flex:0 0 34px!important;width:34px;height:34px;padding:0;border:1px solid #9bb89c;border-radius:50%;background:#e5f1dd;color:#355b3d;font-weight:800;font-size:19px}.hint-button:disabled{opacity:.35}.cell.hint-target{outline:4px solid #e8a12c;outline-offset:-4px;z-index:2}.cell.hint-target::before{content:'✦';position:absolute;top:2px;right:3px;color:#a95b00;z-index:3;font-size:13px}
+
+.disc{animation:none}.disc.disc-changed{animation:appear .25s ease-out}.connect .disc.disc-changed{animation:drop-disc .3s ease-in}@keyframes drop-disc{from{transform:translateY(-130%);opacity:.5}to{transform:translateY(0);opacity:1}}@media(prefers-reduced-motion:reduce){.disc.disc-changed,.connect .disc.disc-changed{animation:none}}
+/* Mantén el tablero completo a la vista durante la partida. */
+.wrap:has(.board-scroll){padding:10px 12px 12px}.wrap:has(.board-scroll) .row h1{margin:5px 0}.wrap:has(.board-scroll) .status{margin:6px 0;min-height:1.4em}.board-scroll{width:min(100%,614px,max(180px,calc(var(--game-viewport) - 190px)));margin:auto;overflow:visible}.board.line,.board.line.wide{min-width:0;height:auto;width:100%}.board{gap:2px}.wrap:has(.board-scroll)>.row:last-of-type .text-button{padding:6px}
